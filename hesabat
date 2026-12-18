@@ -1,0 +1,15 @@
+with pd.ExcelWriter("qrup5_hesabat.xlsx") as w:
+    p.to_excel(w, sheet_name="Təmiz qiymətlər"); dey.to_excel(w, sheet_name="Dəyişmə"); ind.to_excel(w, sheet_name="Səbət indeksi")
+    sic.to_excel(w, sheet_name="Sıçrayışlar")
+bendler = [
+    f"1. Sual: 5 məhsulun qiyməti {len(p)} ayda ({p.index[0]} – {p.index[-1]}) nə qədər dəyişib və proqnoz mümkündürmü?",
+    f"2. Verilən: {ham.shape[0]} sətir, {ham.shape[1]} sütun. Verilən uydurmadır, rəsmi statistika deyil.",
+    f"3. Təmizləmə: boş/0 qiymət {bos_say}, kənar dəyər {kenar_say}; təkrarlar birləşdirildi, adlar düzəldildi, boşluqlar interpolyasiya ilə dolduruldu.",
+    "4. Dəyişmə: " + "; ".join(f"{m} {r['Dəyişmə (%)']:+.1f}% ({r['Sinif']})" for m, r in dey.iterrows()) + ".",
+    f"5. Səbət indeksi (ilk ay = 100): {ind['Səbət indeksi'].iloc[-1]:.1f}. Ən çox bahalaşan: {dey.index[0]}.",
+    f"6. Model (Düyü): aylıq artım {model.coef_[0]:.3f} AZN, MAE trend {mt:.3f}, naiv {mn:.3f}; trend naivdən {hokm}.",
+    "7. Məhdudiyyətlər: 36 ay mövsümilik üçün azdır; 5 məhsul və bərabər çəki real inflyasiya deyil; xarici şoklar trendi pozar.",
+    "Mənbələr: kurs kitabı Fəsil 6–9, 11–13, 21; Hyndman & Athanasopoulos, Forecasting: Principles and Practice, otexts.com/fpp3.",
+    "AI istifadəsi: kodun ilkin variantı AI ilə hazırlanıb. Təhvil tarixi: ____________"]
+open("qrup5_hesabat.txt", "w", encoding="utf-8").write("\n\n".join(bendler))
+print("Hazırdır: qrafikler.png, qrup5_hesabat.xlsx, qrup5_hesabat.txt, qrup5_qiymetler_temiz.csv")
